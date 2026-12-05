@@ -38,5 +38,5 @@ jobs:
           git config user.name "JoaoGabrielVianna"
           git config user.email "142646131+JoaoGabrielVianna@users.noreply.github.com"
           git add -- README.md
-          git commit -m "chore: automated README whitespace update"
+          git commit -m "✅ update[README]: Atualizando meu readme *"
           git push origin HEAD:main
