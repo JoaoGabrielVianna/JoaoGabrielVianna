@@ -1,0 +1,42 @@
+name: Daily README whitespace update
+
+on:
+  schedule:
+    - cron: '15 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-readme-update
+  cancel-in-progress: false
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Toggle one trailing space
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("README.md")
+          data = p.read_bytes()
+          if data.endswith(b"\n"):
+              body, ending = data[:-1], b"\n"
+          else:
+              body, ending = data, b""
+          body = body[:-1] if body.endswith(b" ") else body + b" "
+          p.write_bytes(body + ending)
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "JoaoGabrielVianna"
+          git config user.email "142646131+JoaoGabrielVianna@users.noreply.github.com"
+          git add -- README.md
+          git commit -m "chore: automated README whitespace update"
+          git push origin HEAD:main
